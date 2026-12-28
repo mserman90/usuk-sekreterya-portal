@@ -272,9 +272,22 @@ $("agendaForm").addEventListener("submit", (e) => {
 
 $("templateSelect").addEventListener("change", renderTemplate);
 $("copyBtn").addEventListener("click", () => {
-  navigator.clipboard.writeText($("templateOutput").value);
-  $("copyBtn").textContent = "Kopyalandı!";
-  setTimeout(() => ($("copyBtn").textContent = "Panoya Kopyala"), 1500);
+  const area = $("templateOutput");
+  const done = () => {
+    $("copyBtn").textContent = "Kopyalandı!";
+    setTimeout(() => ($("copyBtn").textContent = "Panoya Kopyala"), 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(area.value).then(done).catch(() => {
+      area.select();
+      document.execCommand("copy");
+      done();
+    });
+  } else {
+    area.select();
+    document.execCommand("copy");
+    done();
+  }
 });
 
 renderOverview();
