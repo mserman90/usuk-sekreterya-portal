@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USUK Sekreterya Yönetim Paneli — SYGM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SYGM</div>
+      <div>
+        <h1>USUK Sekreterya Yönetim Paneli</h1>
+        <p class="subtitle">Ulusal Su Kurulu • Gündem • Karar Takip • Belge Şablonları</p>
+      </div>
+    </div>
+    <div class="meeting-meta">
+      <label>Toplantı No <input id="metaNo" type="number" min="1" value="8" /></label>
+      <label>Tarih <input id="metaDate" type="date" value="2027-02-15" /></label>
+      <label>Saat <input id="metaTime" type="time" value="10:00" /></label>
+      <label class="wide">Yer / Salon <input id="metaVenue" type="text" value="DSİ Genel Müdürlüğü Konferans Salonu" /></label>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview">1. Kontrol Listesi &amp; T-Gün</button>
+    <button class="tab" data-tab="agenda">2. AB Uyumlu Taslak Gündem</button>
+    <button class="tab" data-tab="decisions">3. Karar Takip &amp; A5 Kartlar</button>
+    <button class="tab" data-tab="templates">4. Hazır Belge Şablonları</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW & CHECKLIST -->
+    <section id="tab-overview" class="panel active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Birim Bazlı Sorumluluk Kontrol Listesi</h2>
+            <span class="pill" id="checklistProgress">0 / 0</span>
+          </div>
+          <div id="checklistContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>T-Gün Geri Sayım Takvimi</h2>
+            <span class="pill">Otomatik Tarihli</span>
+          </div>
+          <table class="table">
+            <thead>
+              <tr><th>Kod</th><th>Tarih</th><th>Aşama</th><th>Sorumlu</th></tr>
+            </thead>
+            <tbody id="tdayBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EU CRITERIA AGENDA -->
+    <section id="tab-agenda" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Yeni Gündem Maddesi Ekle (AB Kriterleri: 1–5 Puan)</h2>
+          <span class="pill">Maks. 30 Puan</span>
+        </div>
+        <form id="agendaForm" class="agenda-form">
+          <input id="agTitle" type="text" placeholder="Önerilen gündem başlığı..." required />
+          <input id="agUnit" type="text" placeholder="Sorumlu SYGM Dairesi / Kurum" required />
+          <input id="agDuration" type="text" placeholder="Süre (örn. 15’)" value="15’" />
+          <input id="agDecision" type="text" placeholder="Beklenen taslak karar cümlesi..." />
+          <div class="scores-row">
+            <label>İlgi <input id="sc1" type="number" min="1" max="5" value="4" /></label>
+            <label>Etkinlik <input id="sc2" type="number" min="1" max="5" value="4" /></label>
+            <label>Verimlilik <input id="sc3" type="number" min="1" max="5" value="4" /></label>
+            <label>Tutarlılık <input id="sc4" type="number" min="1" max="5" value="4" /></label>
+            <label>Aciliyet/Risk <input id="sc5" type="number" min="1" max="5" value="4" /></label>
+            <label>Katma Değer <input id="sc6" type="number" min="1" max="5" value="4" /></label>
+            <button type="submit" class="btn">Gündeme Ekle</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Puanlanmış Taslak Gündem Listesi</h2>
+          <span class="pill">Otomatik Sıralı</span>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Sıra</th><th>Süre</th><th>Gündem Başlığı &amp; Taslak Karar</th><th>Sorumlu</th><th>Puan</th><th>Grup</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="agendaBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: DECISION TRACKING -->
+    <section id="tab-decisions" class="panel">
+      <div class="kpi-grid" id="decKpiGrid"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Karar Takip Tablosu</h2>
+            <span class="pill">Trafik Işığı</span>
+          </div>
+          <table class="table">
+            <thead>
+              <tr><th>Kod</th><th>Karar Özeti</th><th>Sorumlu</th><th>Gerçekleşme</th><th>Durum</th></tr>
+            </thead>
+            <tbody id="decisionsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>A5 Karar Takip Kartı Önizleme</h2>
+            <span class="pill">Yazdırmaya Hazır</span>
+          </div>
+          <div id="a5Preview" class="a5-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TEMPLATES -->
+    <section id="tab-templates" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Hazır Belge Şablonları (Otomatik Doldurmalı)</h2>
+          <div class="tpl-actions">
+            <select id="templateSelect">
+              <option value="salon">DSİ Salon Tahsis Yazısı</option>
+              <option value="davet">USUK Üye / Kurum Davet Yazısı</option>
+              <option value="gundem_talep">Gündem Önerisi Talep Yazısı</option>
+              <option value="basin">Basın Bildirisi (Toplantı Sonrası)</option>
+              <option value="tweet">X (Twitter) Paylaşım Metinleri</option>
+              <option value="konusma">Bakan Açılış / Kapanış İskeleti</option>
+            </select>
+            <button id="copyBtn" class="btn">Panoya Kopyala</button>
+          </div>
+        </div>
+        <textarea id="templateOutput" class="tpl-area" readonly></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Tarım ve Orman Bakanlığı • Su Yönetimi Genel Müdürlüğü (SYGM) • USUK Sekreterya Becerileri Entegre Paneli
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
